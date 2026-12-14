@@ -24,17 +24,16 @@ sites:
   - name: Custom Blocks
     slug: blocks
     url: https://platplususercontent.de/
-  # The mail server, from outside: a connection to port 465 (sending, same
-  # server, address and firewall as port 25). Not port 25 itself: some of
-  # GitHub's runners can't reach port 25 (2026-11-24, 15:20 UTC: three
-  # timeouts from one runner while the server took mail), which put a false
-  # outage on the page. Port 25 is watched from outside by Hetzner's
-  # monitoring.
+  # The mail server, from outside: its readiness check over HTTPS on the
+  # mail address (the same Stalwart that takes mail on port 25). Not port
+  # 25 itself: some of GitHub's runners can't reach port 25 (2026-11-24,
+  # 15:20 UTC: three timeouts from one runner while the server took mail),
+  # which put a false outage on the page. Not port 465 either: since
+  # 2026-12-14 mail apps connect only through the admin VPN. Port 25 is
+  # watched from outside by Hetzner's monitoring.
   - name: Email
     slug: mail
-    check: "tcp-ping"
-    url: mail.plat.plus
-    port: 465
+    url: https://mail.plat.plus/healthz/ready
   # The MTA-STS policy (mode enforce since 2026-11-24): if it can't be read,
   # senders may refuse to deliver mail to plat.plus. Not shown on the page.
   - name: Mail policy (MTA-STS)
